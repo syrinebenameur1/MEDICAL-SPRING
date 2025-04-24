@@ -1,0 +1,101 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Gestion Rendezvous</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .container { margin-top: 30px; }
+    .table-responsive { margin-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <a class="navbar-brand" th:href="@{/}">Gestion Rendezvous</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+         <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/appointments/book}">Book Appointment</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/doctors/list}">Doctor CRUD</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/records/form}">Medical Records</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/payment.html}">Payment</a></li>
+        <a class="nav-link" th:href="@{/records/{patientId}(patientId=1)}">
+            <i class="fas fa-notes-medical"></i> Medical Record
+        </a></li></ul>
+
+    
+    </div>
+  </nav>
+  
+  <div class="container">
+    <h2>Admin Dashboard</h2>
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    
+    <!-- Appointments Table -->
+    <h3>Appointments</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Doctor</th>
+            <th>Price (DT)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="appointment : ${appointments}">
+            <td th:text="${appointment.appointmentDate}">2025-01-01</td>
+            <td th:text="${appointment.appointmentTime}">10:00</td>
+            <td th:text="${appointment.type}">Routine</td>
+            <td th:text="${appointment.status}">Scheduled</td>
+            <td th:text="${appointment.doctor.name}">Dr. Smith</td>
+            <td>80</td>
+            <td>
+<!-- dashboard.html -->
+<a href="/payment.html" class="btn btn-success">Pay</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Doctors Table -->
+    <h3>Doctors</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+          <tr>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Availability</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="doctor : ${doctors}">
+            <td th:text="${doctor.name}">Dr. Smith</td>
+            <td th:text="${doctor.specialty}">Cardiology</td>
+            <td th:text="${doctor.isAvailable ? 'Available' : 'Unavailable'}">Available</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <a class="btn btn-primary" th:href="@{/doctors/new}">Add New Doctor</a>
+  </div>
+  
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+<!-- payment.html -->

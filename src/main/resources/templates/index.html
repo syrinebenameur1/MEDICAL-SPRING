@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion Rendezvous - Healthcare Management</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #2A5C82;
+      --secondary-color: #5BA4E6;
+      --accent-color: #FF7E5F;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+    }
+
+    .navbar {
+      background: var(--primary-color) !important;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      padding: 0.8rem 1rem;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-item {
+      margin: 0 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      padding: 100px 0 120px;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .card-doctor {
+      border: none;
+      border-radius: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .card-doctor:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .badge-availability {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .medical-record-card {
+      background: #fff;
+      border-radius: 15px;
+      border-left: 4px solid var(--accent-color);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 30px;
+      margin: 30px 0;
+    }
+
+    .section-title {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .section-title:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      background: var(--accent-color);
+      border-radius: 50%;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" th:href="@{/}">Gestion RDV</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/}"><i class="fas fa-home"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/appointments/book}"><i class="fas fa-calendar-check"></i> Book</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/patients}"><i class="fas fa-user-injured"></i> Patients</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/doctors/list}"><i class="fas fa-user-md"></i> Doctors</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/payment}"><i class="fas fa-credit-card"></i> Payment</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/notifications}"><i class="fas fa-bell"></i> Notifications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/admin/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="container text-center">
+      <h1>Smart Healthcare Management</h1>
+      <p class="lead">Streamline your medical practice with our all-in-one management solution</p>
+      <a href="#features" class="btn btn-light btn-lg px-5 py-3" style="border-radius: 30px;">
+        <i class="fas fa-calendar-alt mr-2"></i>Book Appointment
+      </a>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert" th:text="${message}">
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <!-- Doctors Section -->
+    <h2 class="section-title">Our Medical Team</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4" th:each="doctor : ${doctors}">
+        <div class="card card-doctor">
+          <div class="card-body">
+            <div class="feature-icon">
+              <i class="fas fa-user-md"></i>
+            </div>
+            <h5 class="card-title mb-1" th:text="${doctor.name}">Dr. Name</h5>
+            <p class="text-muted mb-3" th:text="${doctor.specialty}">Specialty</p>
+            <span class="badge" 
+                  th:classappend="${doctor.isAvailable} ? 'badge-success' : 'badge-danger'"
+                  th:text="${doctor.isAvailable} ? 'Available Now' : 'Currently Busy'">
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medical Record Section -->
+    <div class="medical-record-card">
+      <h2 class="section-title mb-4">Patient Medical Record</h2>
+      <div th:if="${record != null}">
+        <div class="media mb-4">
+          <i class="fas fa-history fa-2x text-muted mr-3"></i>
+          <div class="media-body">
+            <h5 class="mt-0">Medical History</h5>
+            <p th:text="${record.history} ?: 'No significant medical history'"></p>
+          </div>
+        </div>
+        
+        <div class="media mb-4">
+          <i class="fas fa-prescription-bottle-alt fa-2x text-muted mr-3"></i>
+          <div class="media-body">
+            <h5 class="mt-0">Current Prescriptions</h5>
+            <p th:text="${record.prescriptions} ?: 'No active prescriptions'"></p>
+          </div>
+        </div>
+
+        <div class="media">
+          <i class="fas fa-clipboard-list fa-2x text-muted mr-3"></i>
+          <div class="media-body">
+            <h5 class="mt-0">Follow-Up Notes</h5>
+            <p th:text="${record.followUpNotes} ?: 'No follow-up notes available'"></p>
+          </div>
+        </div>
+
+        <a class="btn btn-primary mt-4 px-4" th:href="@{'/records/' + ${patient.id}}">
+          <i class="fas fa-edit mr-2"></i>Update Medical Record
+        </a>
+      </div>
+      <div th:if="${record == null}" class="text-center py-4">
+        <i class="fas fa-file-medical fa-3x text-muted mb-3"></i>
+        <h4>No medical record found</h4>
+        <p class="text-muted">Start creating a new medical record for this patient</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

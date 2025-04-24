@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Schedule - Gestion Rendezvous</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { background-color: #f8f9fa; }
+    .container { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <a class="navbar-brand" th:href="@{/}">Gestion Rendezvous</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+         <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/appointments/book}">Book Appointment</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/doctors/list}">Doctor CRUD</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/records/form}">Medical Records</a></li>
+         <li class="nav-item"><a class="nav-link" th:href="@{/payment}">Payment</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  
+  <div class="container mt-4">
+    <h2 th:text="'Dr. ' + ${doctor.name} + ' Schedule'">Doctor Schedule</h2>
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    
+    <!-- Update Availability -->
+    <form th:action="@{'/doctors/doctor/' + ${doctor.id} + '/availability'}" method="post" class="mb-4">
+      <div class="form-group">
+        <label for="isAvailable">Update Availability:</label>
+        <select class="form-control" id="isAvailable" name="isAvailable">
+          <option th:value="true" th:selected="${doctor.isAvailable}">Available</option>
+          <option th:value="false" th:selected="${!doctor.isAvailable}">Unavailable</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-secondary">Update</button>
+    </form>
+    
+    <!-- Appointments Table -->
+    <h3>Appointments</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Type</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="appointment : ${appointments}">
+            <td th:text="${appointment.appointmentDate}">2025-01-01</td>
+            <td th:text="${appointment.appointmentTime}">10:00</td>
+            <td th:text="${appointment.type}">Routine</td>
+            <td th:text="${appointment.status}">Scheduled</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
